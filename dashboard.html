@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NIPA Digital - Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- HEADER -->
+
+    <header class="dashboard-header">
+
+        <h2>
+            NIPA DIGITAL
+        </h2>
+
+
+        <button
+            id="logoutBtn"
+            class="logout-btn"
+        >
+            Logout
+        </button>
+
+    </header>
+
+
+
+    <!-- CONTENT -->
+
+    <main class="dashboard-content">
+
+        <h1 id="welcome">
+            Welcome!
+        </h1>
+
+
+        <p class="dashboard-subtitle">
+
+            You have successfully logged in
+            to the NIPA Digital dashboard.
+
+        </p>
+
+
+
+        <div class="cards">
+
+
+            <div class="card">
+
+                <h2>
+                    Profile
+                </h2>
+
+                <p>
+                    View and manage your
+                    profile information.
+                </p>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2>
+                    Services
+                </h2>
+
+                <p>
+                    Access your available
+                    NIPA Digital services.
+                </p>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2>
+                    Account
+                </h2>
+
+                <p>
+                    Manage your account
+                    and application details.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // ==================================
+    // CHECK LOGIN
+    // ==================================
+
+    const loggedInUser =
+        sessionStorage.getItem("loggedInUser");
+
+
+    // If user is NOT logged in
+    if (!loggedInUser) {
+
+        window.location.href =
+            "index.html";
+
+    }
+
+
+    // Show username
+
+    document.getElementById("welcome")
+        .textContent =
+        "Welcome, " + loggedInUser + "!";
+
+
+
+    // ==================================
+    // LOGOUT
+    // ==================================
+
+    document
+        .getElementById("logoutBtn")
+        .addEventListener(
+            "click",
+            function () {
+
+                sessionStorage.removeItem(
+                    "loggedInUser"
+                );
+
+                window.location.href =
+                    "index.html";
+
+            }
+        );
+
+</script>
+
+</body>
+
+</html> 
